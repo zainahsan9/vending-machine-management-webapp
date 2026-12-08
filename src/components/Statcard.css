@@ -1,0 +1,302 @@
+/* grid stays auto-fit as you already have it */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* card shell */
+.stat-card {
+  position: relative;
+  border-radius: 18px;
+  background: var(--bg-primary);
+  padding: 2px;
+
+  /* NEW: visible border so the card edge reads even without shadow */
+  border: 1px solid var(--border-color);
+
+  /* NEW: layered warm shadows — a tight edge + a wide ambient */
+  box-shadow:
+    0 0 0 1px rgba(90, 17, 32, 0.02),
+    0 1px 2px rgba(90, 17, 32, 0.06),
+    0 10px 28px -10px rgba(90, 17, 32, 0.22),
+    0 2px 6px -2px rgba(90, 17, 32, 0.08);
+
+  transition:
+    transform .35s cubic-bezier(.22,1,.36,1),
+    box-shadow .35s ease,
+    border-color .35s ease;
+  isolation: isolate;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-secondary);
+  box-shadow:
+    0 0 0 1px rgba(120, 27, 49, 0.04),
+    0 2px 4px rgba(90, 17, 32, 0.06),
+    0 28px 56px -18px rgba(90, 17, 32, 0.32),
+    0 6px 14px -4px rgba(90, 17, 32, 0.10);
+}
+
+/* ─────────────────────────────────────────────
+   MOVING LINE ORBIT (single beam around card)
+   ───────────────────────────────────────────── */
+.stat-card__orbit {
+  position: absolute;
+  inset: -1px;
+  border-radius: 19px;
+  padding: 1.5px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  z-index: 3;
+}
+
+/* the actual traveling line — burgundy → rose → pink */
+.stat-card__orbit::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 300deg,
+    #781B31 330deg,
+    #F1B2C1 345deg,
+    #FFD3DD 355deg,
+    transparent 360deg
+  );
+  animation: orbitSpin 2.4s linear infinite;
+  animation-play-state: paused;
+}
+
+.stat-card:hover .stat-card__orbit {
+  opacity: 1;
+}
+.stat-card:hover .stat-card__orbit::before {
+  animation-play-state: running;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* soft glow layer around the card while hovering */
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 24px;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(241, 178, 193, .28),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.stat-card:hover::after { opacity: 1; }
+
+/* ─────────────────────────────────────────────
+   INNER CONTENT — slightly recessed panel look
+   ───────────────────────────────────────────── */
+.stat-card__inner {
+  position: relative;
+  background: var(--bg-primary);
+  border-radius: 16px;
+  padding: 26px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  overflow: hidden;
+
+  /* NEW: inner hairline border + micro inset shadow for depth */
+  border: 1px solid rgba(120, 27, 49, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* cursor-follow radial highlight — warm burgundy */
+.stat-card__inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(120, 27, 49, 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.stat-card:hover .stat-card__inner::before { opacity: 1; }
+
+/* shimmer sweep */
+.stat-card__inner::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 250, 249, 0.65),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left .7s ease;
+  pointer-events: none;
+}
+.stat-card:hover .stat-card__inner::after { left: 130%; }
+
+/* ─────────────────────────────────────────────
+   TOP ROW
+   ───────────────────────────────────────────── */
+.stat-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+/* ── ICON: lifts above the card on hover ── */
+.stat-card__icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  transition:
+    transform .45s cubic-bezier(.34,1.56,.64,1),
+    box-shadow .35s ease;
+  will-change: transform;
+}
+
+.stat-card__icon svg {
+  transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+
+.logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  display: block;
+}
+
+.stat-card:hover .stat-card__icon {
+  transform: translateY(-26px) scale(1.12);
+  box-shadow:
+    0 8px 20px -6px rgba(90, 17, 32, 0.28),
+    0 0 0 4px var(--bg-primary);
+}
+.stat-card:hover .stat-card__icon svg {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+/* icon color themes — tuned to burgundy palette */
+.stat-purple .stat-card__icon { color: #5A1120; background: #F7E9EC; }
+.stat-blue   .stat-card__icon { color: #781B31; background: #F7E9EC; }
+.stat-green  .stat-card__icon { color: #8B2338; background: #F7E9EC; }
+.stat-orange .stat-card__icon { color: #7E1F33; background: #F7E9EC; }
+.stat-pink   .stat-card__icon { color: #9A2A42; background: #F1B2C1; }
+
+/* trend pill */
+.stat-card__trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform .3s ease;
+}
+.stat-card:hover .stat-card__trend { transform: translateY(-2px); }
+
+.stat-card__trend-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  position: relative;
+}
+.stat-card__trend-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: .35;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: .35; }
+  50%      { transform: scale(1.8); opacity: 0; }
+}
+
+.is-positive { color: #781B31; background: #F7E9EC; }
+.is-positive .stat-card__trend-dot { background: #781B31; }
+.is-negative { color: #B42334; background: #FCEAEE; }
+.is-negative .stat-card__trend-dot { background: #B42334; }
+
+/* big value */
+.stat-card__value {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.1;
+  transition: transform .35s cubic-bezier(.22,1,.36,1);
+  transform-origin: left center;
+}
+.stat-card:hover .stat-card__value {
+  transform: scale(1.04);
+}
+
+/* footer */
+.stat-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+.stat-card__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stat-card__subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  opacity: 0.55;
+  font-weight: 500;
+  transition: color .3s ease, opacity .3s ease;
+}
+.stat-card:hover .stat-card__subtitle { opacity: 0.75; }
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .stat-card__icon,
+  .stat-card__icon svg,
+  .stat-card__value,
+  .stat-card__trend,
+  .stat-card__orbit::before {
+    transition: none;
+    animation: none;
+  }
+}

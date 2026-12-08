@@ -1,0 +1,7 @@
+.main-cls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+}

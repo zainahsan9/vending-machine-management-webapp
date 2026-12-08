@@ -1,0 +1,208 @@
+.dashboard-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 30px;
+  box-sizing: border-box;
+}
+
+.stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-list {
+  width: 100%;
+}
+/* ============================================================
+   Role Filter Buttons — Themed
+   ============================================================ */
+
+.role-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 0;
+  font-family: var(--font-body);
+}
+
+.role-filter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 38px;
+  padding: 0 18px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+/* Hover (inactive) */
+.role-filter-btn:hover {
+  background: var(--bg-secondary);
+  color: var(--accent-primary);
+  border-color: var(--accent-secondary);
+}
+
+/* Press feedback */
+.role-filter-btn:active {
+  transform: scale(0.97);
+}
+
+/* Focus ring for keyboard accessibility */
+.role-filter-btn:focus-visible {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(120, 27, 49, 0.18);
+}
+
+/* Active / Selected */
+.role-filter-btn.active {
+  background: linear-gradient(100deg, #8B2338 0%, #781B31 100%);
+  color: var(--bg-primary);
+  border-color: var(--accent-primary);
+  box-shadow:
+    0 4px 12px -4px rgba(90, 17, 32, 0.35),
+    inset 0 0 0 1px rgba(241, 178, 193, 0.18);
+}
+
+.role-filter-btn.active:hover {
+  background: linear-gradient(100deg, #8B2338 0%, #781B31 100%);
+  color: var(--bg-primary);
+  border-color: var(--accent-primary);
+}
+
+/* Disabled */
+.role-filter-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+.role-filter-btn {
+  gap: 9px;
+}
+
+.role-filter-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+
+  color: white;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.role-filter-cancel:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.12);
+}
+
+
+
+
+/* ─────────────────────────────────────────────
+   Optional: Responsive tightening
+   ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .role-filter-buttons {
+    gap: 8px;
+  }
+
+  .role-filter-btn {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .role-filter-btn {
+    transition: none;
+  }
+  .role-filter-btn:active {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .role-filter-buttons {
+    gap: 7px;
+  }
+
+  .role-filter-btn {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+}
+
+.user-role-badge {
+  display: inline-flex;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.user-role-badge.admin {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.user-role-badge.client {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.user-role-badge.customer {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dashboard-page {
+    gap: 20px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

@@ -1,0 +1,219 @@
+.main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 30px;
+  box-sizing: border-box;
+}
+
+.stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.machines-list {
+  width: 100%;
+}
+
+
+/* MACHINE FILTERS */
+
+.machine-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.machine-filters select,
+.machine-filters input {
+  height: 43px;
+  min-width: 160px;
+  padding: 0 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  outline: none;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.machine-filters input {
+  width: 130px;
+  min-width: 120px;
+}
+
+.machine-filters select:focus,
+.machine-filters input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(120, 27, 49, 0.08);
+}
+
+.clear-filters-btn {
+  height: 43px;
+  padding: 0 17px;
+  border: 1px solid var(--accent-primary);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--accent-primary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clear-filters-btn:hover {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+/* STATUS BADGES */
+
+.machine-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.machine-status-badge.warehouse {
+  background: var(--bg-secondary);
+  color: var(--accent-primary);
+}
+
+.machine-status-badge.Assign_to_client {
+  background: #fff0d9;
+  color: #a15c00;
+}
+
+.machine-status-badge.deployed {
+  background: #e3f8ef;
+  color: #198754;
+}
+
+.machine-status-badge.active {
+  background: #e3f8ef;
+  color: #198754;
+}
+
+.machine-status-badge.inactive {
+  background: #f1f1f1;
+  color: #777;
+}
+
+.machine-status-badge.maintenance {
+  background: #fff0d9;
+  color: #a15c00;
+}
+
+/* PAGINATION */
+
+.machine-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 17px 20px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.pagination-info {
+  color: var(--text-secondary);
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pagination-controls button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pagination-controls button:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.pagination-controls button.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination-controls select {
+  min-width: 115px;
+  height: 36px;
+  margin-right: 5px;
+  padding: 0 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  outline: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .machine-filters {
+    align-items: stretch;
+  }
+
+  .machine-filters select,
+  .machine-filters input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .machine-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pagination-controls {
+    width: 100%;
+  }
+
+  .pagination-controls select {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+}

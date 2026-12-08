@@ -1,0 +1,490 @@
+
+.main-cls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+}
+
+/* ─────────────────────────────────────────────
+   CREATE ADMIN BUTTON ROW
+   Aligned to the right — sits above PageHeader
+   ───────────────────────────────────────────── */
+.create-admin-btn {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.create-admin-btn button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 0 20px;
+
+  border: 1px solid var(--accent-primary);
+  border-radius: 10px;
+
+  background: linear-gradient(100deg, #8B2338 0%, #781B31 100%);
+  color: var(--bg-primary);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px -8px rgba(90, 17, 32, 0.4);
+}
+
+.create-admin-btn button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(90, 17, 32, 0.5);
+}
+
+.create-admin-btn button:active {
+  transform: translateY(0);
+}
+
+.create-admin-btn button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(120, 27, 49, 0.2),
+    0 8px 20px -8px rgba(90, 17, 32, 0.4);
+}
+
+/* ─────────────────────────────────────────────
+   ADMIN LIST (holds the MultiColumnList)
+   ───────────────────────────────────────────── */
+.admin-list {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ─────────────────────────────────────────────
+   ACTION BUTTONS (Edit / Delete)
+   Scoped under .admin-list so they don't leak.
+   ───────────────────────────────────────────── */
+
+/* Row container — space between the two icons */
+.admin-list .table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Base button */
+.admin-list .action-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.admin-list .action-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+}
+
+.admin-list .action-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(120, 27, 49, 0.18);
+}
+
+.admin-list .action-btn:active {
+  transform: scale(0.94);
+}
+
+.admin-list .action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── EDIT button — burgundy primary tone ── */
+.admin-list .edit-btn {
+  background: var(--bg-secondary);
+  border-color: var(--accent-secondary);
+  color: var(--accent-primary);
+}
+
+.admin-list .edit-btn:hover {
+  background: #B42334;
+  border-color: #B42334;
+  color: var(--bg-primary);
+  box-shadow: 0 4px 12px -4px rgba(180, 35, 52, 0.35);
+}
+
+.admin-list .edit-btn:hover svg {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+/* ── DELETE button — warm danger tone ── */
+.admin-list .delete-btn {
+  background: #FCEAEE;
+  border-color: rgba(180, 35, 52, 0.22);
+  color: #B42334;
+}
+
+.admin-list .delete-btn:hover {
+  background: #B42334;
+  border-color: #B42334;
+  color: var(--bg-primary);
+  box-shadow: 0 4px 12px -4px rgba(180, 35, 52, 0.35);
+}
+
+.admin-list .delete-btn:hover svg {
+  transform: rotate(6deg) scale(1.1);
+}
+
+
+
+/* ============================================================
+   Delete Confirmation Dialog — Inline in AdminManagement
+   ============================================================ */
+
+.delete-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: grid;
+  place-items: center;
+  padding: 20px;
+
+  background: rgba(90, 17, 32, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  animation: deleteFadeIn 0.18s ease;
+}
+
+.delete-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px 26px;
+  border-radius: 18px;
+
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  box-shadow:
+    0 2px 6px rgba(90, 17, 32, 0.06),
+    0 24px 56px -16px rgba(90, 17, 32, 0.32);
+
+  font-family: var(--font-body);
+  text-align: center;
+  animation: deletePopIn 0.22s cubic-bezier(.22,1,.36,1);
+}
+
+/* Close button */
+.delete-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.delete-close:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--accent-primary);
+}
+
+.delete-close:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Icon badge */
+.delete-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: #FCEAEE;
+  color: #B42334;
+  box-shadow: inset 0 0 0 1px rgba(180, 35, 52, 0.18);
+}
+
+/* Text */
+.delete-title {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.delete-message {
+  margin: 0 auto 24px;
+  max-width: 340px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  opacity: 0.78;
+}
+
+.delete-message strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Error banner */
+.delete-error {
+  margin: -12px auto 18px;
+  max-width: 340px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #FCEAEE;
+  border: 1px solid rgba(180, 35, 52, 0.18);
+  color: #B42334;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* Actions */
+.delete-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.delete-btn-cancel,
+.delete-btn-confirm {
+  flex: 1;
+  min-height: 46px;
+  padding: 0 18px;
+
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+
+.delete-btn-cancel:disabled,
+.delete-btn-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Cancel */
+.delete-btn-cancel {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.delete-btn-cancel:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  border-color: var(--accent-secondary);
+  color: var(--accent-primary);
+}
+
+/* Confirm — danger red */
+.delete-btn-confirm {
+  border: 1px solid #B42334;
+  background: linear-gradient(100deg, #B42334 0%, #8B2338 100%);
+  color: var(--bg-primary);
+  box-shadow: 0 8px 20px -8px rgba(180, 35, 52, 0.45);
+}
+
+.delete-btn-confirm:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(180, 35, 52, 0.55);
+}
+
+.delete-btn-confirm:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Focus rings */
+.delete-btn-cancel:focus-visible,
+.delete-btn-confirm:focus-visible,
+.delete-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(120, 27, 49, 0.18);
+}
+
+/* Animations */
+@keyframes deleteFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes deletePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .delete-dialog {
+    padding: 28px 20px 22px;
+    border-radius: 16px;
+  }
+
+  .delete-title {
+    font-size: 18px;
+  }
+
+  .delete-actions {
+    flex-direction: column-reverse;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .delete-overlay,
+  .delete-dialog {
+    animation: none;
+  }
+  .delete-btn-cancel,
+  .delete-btn-confirm,
+  .delete-close {
+    transition: none;
+  }
+  .delete-btn-confirm:hover,
+  .delete-btn-confirm:active {
+    transform: none;
+  }
+}
+
+
+
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+   ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .admin-list .table-actions {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-cls {
+    gap: 16px;
+  }
+
+  .create-admin-btn button {
+    min-height: 44px;
+    padding: 0 22px;
+    font-size: 13.5px;
+  }
+
+  .admin-list .table-actions {
+    gap: 8px;
+  }
+
+  .admin-list .action-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .admin-list .action-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-cls {
+    gap: 14px;
+  }
+
+  .create-admin-btn {
+    justify-content: stretch;
+  }
+
+  .create-admin-btn button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .admin-list .table-actions {
+    gap: 7px;
+  }
+
+  .admin-list .action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+  }
+
+  .admin-list .action-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-admin-btn button {
+    transition: none;
+  }
+  .create-admin-btn button:hover,
+  .create-admin-btn button:active {
+    transform: none;
+  }
+
+  .admin-list .action-btn,
+  .admin-list .action-btn svg {
+    transition: none;
+  }
+  .admin-list .action-btn:hover svg,
+  .admin-list .action-btn:active {
+    transform: none;
+  }
+}

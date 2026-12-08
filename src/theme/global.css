@@ -1,0 +1,66 @@
+
+:root {
+  /* Colors */
+  --bg-primary: #FFFAF9;
+  --bg-secondary: #F7E9EC;
+
+  --text-primary: #5A1120;
+  --text-secondary: #17191C;
+
+  --accent-primary: #781B31;
+  --accent-secondary: #F1B2C1;
+
+  --border-color: #E4E7EE;
+
+  /* Fonts */
+  --font-heading: Georgia, serif;
+  --font-body: "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 40px;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+button {
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+a {
+  font-family: var(--font-body);
+  color: var(--accent-primary);
+  text-decoration: none;
+}

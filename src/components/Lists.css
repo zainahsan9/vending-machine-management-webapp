@@ -1,0 +1,345 @@
+/* ==============================
+   MultiColumnList — Pro UI (Themed)
+   ============================== */
+
+:root {
+  --ml-bg: var(--bg-primary);
+  --ml-surface: var(--bg-secondary);
+  --ml-border: var(--border-color);
+  --ml-border-strong: var(--accent-secondary);
+  --ml-text: var(--text-secondary);
+  --ml-text-muted: #8a7b7e;
+  --ml-primary: var(--accent-primary);
+  --ml-primary-soft: var(--bg-secondary);
+  --ml-radius: 14px;
+  --ml-shadow: 0 1px 2px rgba(90, 17, 32, 0.04),
+    0 8px 24px rgba(90, 17, 32, 0.06);
+  --ml-font: var(--font-body);
+}
+
+.multi-list-container {
+  font-family: var(--ml-font);
+  color: var(--ml-text);
+  width: 100%;
+  padding: 8px 0;
+}
+
+.multi-list-card {
+  background: var(--ml-bg);
+  border: 1px solid var(--ml-border);
+  border-radius: var(--ml-radius);
+  box-shadow: var(--ml-shadow);
+  overflow: hidden;
+}
+
+.multi-list-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ml-border-strong) transparent;
+}
+
+.multi-list-table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+.multi-list-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--ml-border-strong);
+  border-radius: 8px;
+}
+
+.multi-list-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  min-width: 640px;
+  color: var(--ml-text); /* ensure text is dark regardless of parent */
+}
+
+/* -------- Header -------- */
+.multi-list-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ml-surface);
+  color: var(--accent-primary);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ml-border);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.multi-list-table thead th:first-child {
+  border-top-left-radius: var(--ml-radius);
+}
+.multi-list-table thead th:last-child {
+  border-top-right-radius: var(--ml-radius);
+}
+
+/* -------- Body -------- */
+.multi-list-table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ml-border);
+  color: var(--ml-text); /* force readable text color */
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+/* ─────────────────────────────────────────────
+   Hover zoom + tint — OPT-IN only
+   Only applies when <MultiColumnList hoverZoom />
+   ───────────────────────────────────────────── */
+
+/* Row base — smooth transition for the zoom */
+.multi-list-card--hover-zoom .multi-list-table tbody tr {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+  transform-origin: center;
+  position: relative;
+}
+
+/* On hover: zoom + warm burgundy-tinted shadow */
+.multi-list-card--hover-zoom .multi-list-table tbody tr:hover {
+  transform: scale(1.015);
+  box-shadow: 0 6px 20px rgba(120, 27, 49, 0.10);
+  z-index: 2;
+  position: relative;
+}
+
+/* Cells get a VERY light purple/burgundy tint while hovered
+   so the whole row tints together instead of looking transparent */
+.multi-list-card--hover-zoom .multi-list-table tbody tr:hover td {
+  background: rgba(120, 27, 49, 0.035); /* ~3.5% burgundy → reads as very light purple */
+}
+
+/* Keep the card background behind the tint so it looks layered */
+.multi-list-card--hover-zoom .multi-list-table {
+  background: var(--bg-primary);
+}
+
+/* -------- Last row + alignment -------- */
+.multi-list-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Alignment helpers */
+.multi-list-table .align-right {
+  text-align: right;
+}
+.multi-list-table .align-center {
+  text-align: center;
+}
+
+/* Muted dash for missing values */
+.multi-list-muted {
+  color: var(--ml-text-muted);
+  font-weight: 400;
+}
+
+/* -------- Skeleton loading -------- */
+.multi-list-skeleton-row td {
+  padding: 16px 18px;
+}
+.skeleton-bar {
+  display: block;
+  height: 12px;
+  width: 100%;
+  max-width: 160px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 0%,
+    #fdf3f5 40%,
+    var(--bg-secondary) 80%
+  );
+  background-size: 200% 100%;
+  animation: ml-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes ml-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* -------- Empty state -------- */
+.multi-list-empty {
+  padding: 64px 24px !important;
+  text-align: center;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ml-text-muted);
+}
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ml-primary-soft);
+  color: var(--ml-primary);
+  margin-bottom: 8px;
+}
+.empty-state-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+.empty-state-sub {
+  font-size: 13px;
+  color: var(--ml-text-muted);
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────
+   CHECKBOX SELECTION (opt-in via `selectable`)
+   Only active when <MultiColumnList selectable ... />
+   ───────────────────────────────────────────── */
+
+.multi-list-checkbox-col {
+  width: 44px;
+  max-width: 44px;
+  padding-left: 18px !important;
+  padding-right: 0 !important;
+  text-align: left;
+}
+
+.multi-list-table thead th.multi-list-checkbox-col {
+  padding-left: 18px;
+}
+
+/* The checkbox itself */
+.ml-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+
+  border: 1.5px solid var(--ml-border-strong);
+  border-radius: 5px;
+  background: var(--bg-primary);
+
+  display: inline-grid;
+  place-items: center;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.ml-checkbox:hover {
+  border-color: var(--accent-primary);
+}
+
+.ml-checkbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(120, 27, 49, 0.18);
+}
+
+.ml-checkbox:checked,
+.ml-checkbox:indeterminate {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* Check mark */
+.ml-checkbox:checked::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid var(--bg-primary);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* Indeterminate dash */
+.ml-checkbox:indeterminate::after {
+  content: "";
+  width: 9px;
+  height: 2px;
+  background: var(--bg-primary);
+  border-radius: 1px;
+}
+
+/* Row highlight when its checkbox is checked */
+.multi-list-card--selectable .multi-list-table tbody tr.row-checked {
+  background: var(--bg-secondary);
+}
+
+.multi-list-card--selectable .multi-list-table tbody tr.row-checked td {
+  background: var(--bg-secondary);
+}
+
+/* Selection count in the footer */
+.multi-list-selection-info {
+  margin-right: auto;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+@media (max-width: 640px) {
+  .multi-list-checkbox-col {
+    width: 38px;
+    max-width: 38px;
+    padding-left: 12px !important;
+  }
+  .ml-checkbox {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-checkbox {
+    transition: none;
+  }
+}
+
+
+
+
+/* -------- Footer -------- */
+.multi-list-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--ml-border);
+  background: var(--ml-surface);
+  font-size: 12.5px;
+  color: var(--ml-text-muted);
+}
+.multi-list-footer strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* -------- Responsive -------- */
+@media (max-width: 640px) {
+  .multi-list-table thead th,
+  .multi-list-table tbody td {
+    padding: 12px 14px;
+  }
+  .multi-list-footer {
+    justify-content: center;
+  }
+}

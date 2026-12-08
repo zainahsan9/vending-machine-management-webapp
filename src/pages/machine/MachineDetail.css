@@ -1,0 +1,362 @@
+/* ============================================================
+   Machine Detail Page — Themed
+   ============================================================ */
+
+.main-cls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+}
+
+/* Back button */
+.machine-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+
+  min-height: 38px;
+  padding: 0 14px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.machine-back-btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--accent-secondary);
+  color: var(--accent-primary);
+}
+
+/* Empty fallback */
+.machine-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* ─────────────────────────────────────────────
+   Two-column layout
+   ───────────────────────────────────────────── */
+.machine-main-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* ─────────────────────────────────────────────
+   LEFT — Details card
+   ───────────────────────────────────────────── */
+.machine-info-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 26px 26px 22px;
+
+  box-shadow:
+    0 1px 2px rgba(90, 17, 32, 0.04),
+    0 10px 28px -14px rgba(90, 17, 32, 0.18);
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.machine-info-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.machine-info-eyebrow {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  opacity: 0.85;
+}
+
+.machine-info-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.machine-info-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+/* Status pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 12px;
+  border-radius: 999px;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--active {
+  color: #781B31;
+  background: #F7E9EC;
+  border-color: rgba(120, 27, 49, 0.18);
+}
+
+.status--inactive {
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  opacity: 0.9;
+}
+
+.status--neutral {
+  color: #8B2338;
+  background: #FDF3F5;
+  border-color: rgba(139, 35, 56, 0.18);
+}
+
+/* Info grid */
+.machine-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.info-row-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 9px;
+  background: var(--bg-secondary);
+  color: var(--accent-primary);
+}
+
+.info-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.info-row-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0.65;
+}
+
+.info-row-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────────
+   RIGHT — Image card
+   ───────────────────────────────────────────── */
+.machine-visual-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+
+  box-shadow:
+    0 1px 2px rgba(90, 17, 32, 0.04),
+    0 10px 28px -14px rgba(90, 17, 32, 0.18);
+
+  display: flex;
+  align-items: stretch;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.machine-visual-stage {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(241, 178, 193, 0.18),
+      transparent 60%
+    ),
+    var(--bg-secondary);
+
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.machine-visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 24px;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(.22,1,.36,1);
+}
+
+/* Assembled: visible by default */
+.machine-visual-img--assembled {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.machine-visual-img--exploded {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* On hover (exploded state) */
+.machine-visual-stage.is-exploded .machine-visual-img--assembled {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.machine-visual-stage.is-exploded .machine-visual-img--exploded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Small caption */
+.machine-visual-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  padding: 6px 14px;
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  color: var(--accent-primary);
+  background: rgba(255, 250, 249, 0.85);
+  border: 1px solid var(--accent-secondary);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.machine-visual-stage.is-exploded .machine-visual-hint {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border-color: var(--accent-primary);
+}
+
+/* ─────────────────────────────────────────────
+   Responsive
+   ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .machine-main-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .machine-visual-stage {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .machine-info-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .machine-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .machine-info-title {
+    font-size: 20px;
+  }
+
+  .machine-visual-stage {
+    min-height: 260px;
+  }
+
+  .machine-visual-img {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine-visual-img,
+  .machine-visual-hint,
+  .machine-back-btn {
+    transition: none;
+  }
+
+  .machine-visual-stage.is-exploded .machine-visual-img--assembled,
+  .machine-visual-stage.is-exploded .machine-visual-img--exploded {
+    transform: none;
+  }
+}

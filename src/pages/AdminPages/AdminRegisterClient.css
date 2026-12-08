@@ -1,0 +1,276 @@
+/* ============================================================
+   Admin Register Client — Create / Edit Form (Themed)
+   ============================================================ */
+
+.arc-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+}
+
+/* Header */
+.arc-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.arc-header p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+/* Form shell */
+.arc-form {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow:
+    0 1px 2px rgba(90, 17, 32, 0.04),
+    0 12px 30px -14px rgba(90, 17, 32, 0.16);
+}
+
+/* Grid */
+.arc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 22px;
+}
+
+.arc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.arc-field--full {
+  grid-column: 1 / -1;
+}
+
+/* Labels */
+.arc-field label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.arc-optional {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* Inputs */
+.arc-field input,
+.arc-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.45;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.arc-field textarea {
+  min-height: 96px;
+  resize: vertical;
+  padding-top: 12px;
+}
+
+.arc-field input::placeholder,
+.arc-field textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.5;
+}
+
+.arc-field input:hover,
+.arc-field textarea:hover {
+  border-color: var(--accent-secondary);
+}
+
+.arc-field input:focus,
+.arc-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(120, 27, 49, 0.08);
+}
+
+/* Alerts */
+.arc-alert {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.arc-alert--error {
+  background: #FCEAEE;
+  color: #B42334;
+  border-color: rgba(180, 35, 52, 0.18);
+}
+
+.arc-alert--success {
+  background: #F7E9EC;
+  color: #781B31;
+  border-color: rgba(120, 27, 49, 0.18);
+}
+
+/* Actions */
+.arc-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-color);
+}
+
+.arc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.arc-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.arc-btn--cancel {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.arc-btn--cancel:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  border-color: var(--accent-secondary);
+  color: var(--accent-primary);
+}
+
+.arc-btn--primary {
+  border: 1px solid var(--accent-primary);
+  background: linear-gradient(100deg, #8B2338 0%, #781B31 100%);
+  color: var(--bg-primary);
+  box-shadow: 0 8px 20px -8px rgba(90, 17, 32, 0.4);
+}
+
+.arc-btn--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(90, 17, 32, 0.5);
+}
+
+.arc-btn--primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.arc-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(120, 27, 49, 0.2);
+}
+
+/* ─────────────────────────────────────────────
+   Responsive
+   ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .arc-form {
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .arc-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .arc-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .arc-btn {
+    width: 100%;
+  }
+
+  .arc-header h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .arc-form {
+    padding: 18px;
+  }
+
+  .arc-header h2 {
+    font-size: 20px;
+  }
+
+  .arc-field input,
+  .arc-field textarea {
+    font-size: 13px;
+    padding: 11px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-btn,
+  .arc-field input,
+  .arc-field textarea {
+    transition: none;
+  }
+  .arc-btn--primary:hover:not(:disabled),
+  .arc-btn--primary:active:not(:disabled) {
+    transform: none;
+  }
+}

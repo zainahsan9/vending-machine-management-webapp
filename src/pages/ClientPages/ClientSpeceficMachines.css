@@ -1,0 +1,50 @@
+.project-name-highlight {
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+/* ============================================================
+   Client Machines Page — Layout & Alignment
+   ============================================================ */
+
+/* Page shell — consistent vertical rhythm between header and list */
+.main-cls {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+}
+
+/* PageHeader should not add its own margins */
+.main-cls > .page-header {
+  margin: 0;
+}
+
+/* List wrapper — full width, shrinkable, no stray margins */
+.machines-list {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Ensure the table can shrink inside flex parent */
+.machines-list .multi-list-container {
+  width: 100%;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────────────
+   Responsive alignment
+   ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .main-cls {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-cls {
+    gap: 14px;
+  }
+}

@@ -1,0 +1,57 @@
+.assigned-user {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #f1e5e9;
+  color: #781b31;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.not-assigned {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #f1f2f4;
+  color: #737780;
+  font-size: 13px;
+  font-weight: 500;
+}
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* Active */
+.status-active {
+  background: #e7f6ed;
+  color: #187a43;
+}
+
+.status-active .status-dot {
+  background: #22a45a;
+}
+
+/* Inactive */
+.status-inactive {
+  background: #f1f2f4;
+  color: #6b7280;
+}
+
+.status-inactive .status-dot {
+  background: #9ca3af;
+}

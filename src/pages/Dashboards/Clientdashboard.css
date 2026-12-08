@@ -1,0 +1,76 @@
+/* ============================================================
+   Client Dashboard — Layout spacing & alignment
+   Works with .main-cls / .stats-grid / .admin-list
+   ============================================================ */
+
+/* Page shell — consistent vertical rhythm between blocks */
+.main-cls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+}
+
+/* Stats grid — keep your existing sizing, just ensure it breathes */
+.stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  align-items: stretch; /* all cards same height regardless of content */
+}
+
+/* Force each StatCard wrapper to fill its grid cell height */
+.stats-grid > * {
+  display: flex;
+  min-width: 0;
+}
+
+.stats-grid > * > .stat-card {
+  flex: 1;
+  width: 100%;
+}
+
+/* Admin list container — no extra top spacing; parent gap handles it */
+.admin-list {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Remove any stray margins on PageHeader inside this page */
+.main-cls > .page-header {
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────
+   Responsive alignment
+   ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .main-cls {
+    gap: 18px;
+  }
+
+  .stats-grid {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-cls {
+    gap: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr; /* single column on phones */
+    gap: 12px;
+  }
+}
+
+/* Reduced motion safety (no motion here, but consistent with theme) */
+@media (prefers-reduced-motion: reduce) {
+  .stats-grid > * > .stat-card {
+    transition: none;
+  }
+}
